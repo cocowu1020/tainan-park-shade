@@ -462,7 +462,7 @@ async function toggleBuildings(show) {
     const data = await fetchGeoJSON(DATA.buildings, "buildings");
     state.buildingsLayer = L.geoJSON(data, {
       pane: "buildings",
-      style: { color: "#50585d", weight: 0.5, fillColor: "#aeb5b9", fillOpacity: 0.62 },
+      style: { stroke: false, fillColor: "#aeb5b9", fillOpacity: 1 },
       onEachFeature(feature, layer) {
         layer.bindPopup(`Building height: ${number(feature.properties.height_m)} m`);
       },
@@ -483,11 +483,9 @@ async function updateShadowLayer() {
     const layer = L.geoJSON(data, {
       pane: "shadows",
       style: {
-        color: "#403653",
-        weight: 0.2,
-        opacity: 0.45,
+        stroke: false,
         fillColor: "#403653",
-        fillOpacity: 0.38,
+        fillOpacity: 0.26,
         smoothFactor: 1.5,
       },
       onEachFeature(feature, item) {
