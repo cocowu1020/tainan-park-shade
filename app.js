@@ -377,7 +377,11 @@ function zoomToPark(parkId) {
   const layer = state.parkLayersById.get(String(parkId));
   if (!layer) return;
   map.fitBounds(layer.getBounds(), { padding: [45, 45], maxZoom: 18 });
-  layer.openPopup();
+  if (map.getContainer().inert) {
+    map.fire("parkselected", { center: layer.getBounds().getCenter(), properties: layer.feature.properties });
+  } else {
+    layer.openPopup();
+  }
   if (window.innerWidth <= 760) togglePanel(false);
 }
 
@@ -501,6 +505,9 @@ async function updateShadowLayer() {
     });
     state.shadowLayers.set(hour, layer);
   }
+  if (document.getElementById("shadow-hour").value !== hour ||
+      !document.getElementById("show-shadows").checked) return;
+  if (state.currentShadowLayer) map.removeLayer(state.currentShadowLayer);
   state.currentShadowLayer = state.shadowLayers.get(hour);
   state.currentShadowLayer.addTo(map);
 }
@@ -537,6 +544,9 @@ async function updateTreeShadowLayer() {
     });
     state.treeShadowLayers.set(hour, layer);
   }
+  if (document.getElementById("shadow-hour").value !== hour ||
+      !document.getElementById("show-tree-shadows").checked) return;
+  if (state.currentTreeShadowLayer) map.removeLayer(state.currentTreeShadowLayer);
   state.currentTreeShadowLayer = state.treeShadowLayers.get(hour);
   state.currentTreeShadowLayer.addTo(map);
 }
