@@ -324,3 +324,23 @@ input:focus-visible {
   .map-legend { right: 8px; bottom: 18px; }
   .gap-legend { bottom: 166px; }
 }
+
+#map-3d { position: absolute; inset: 0; }
+#toggle-3d {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 800;
+  padding: 8px 12px;
+  border: 1px solid #85978d;
+  border-radius: 5px;
+  background: #fff;
+  color: #22382f;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#toggle-3d[aria-pressed="true"] { background: #254438; color: #fff; }
+#toggle-3d:disabled { cursor: wait; }
+
+.map-region:has(#map-3d:not([hidden])) #legend { bottom: 32px; }
