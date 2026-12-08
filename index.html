@@ -11,7 +11,8 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   >
-  <link rel="stylesheet" href="styles.css?v=20261012-1">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css?v=20261208-2">
 </head>
 <body>
   <header class="app-header">
@@ -127,6 +128,8 @@
 
     <section class="map-region" aria-label="Interactive map">
       <div id="map"></div>
+      <div id="map-3d" hidden></div>
+      <button id="toggle-3d" type="button" aria-pressed="false">3D view</button>
       <div id="loading-status" class="loading-status" role="status" aria-live="polite">Loading map data…</div>
       <div id="legend" class="map-legend"></div>
       <div id="gap-legend" class="map-legend gap-legend hidden"></div>
@@ -138,6 +141,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="app.js?v=20261208-1"></script>
+  <script src="app.js?v=20261208-2"></script>
+  <script src="map-3d.js?v=20261208-2"></script>
 </body>
 </html>
